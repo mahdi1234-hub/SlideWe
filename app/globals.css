@@ -2,26 +2,145 @@
 @tailwind components;
 @tailwind utilities;
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
-
-@media (prefers-color-scheme: dark) {
+@layer base {
   :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+    --background: 0 0% 100%;
+    --foreground: 222 15% 12%;
+    --card: 0 0% 100%;
+    --card-foreground: 222 15% 12%;
+    --popover: 0 0% 100%;
+    --popover-foreground: 222 15% 12%;
+    --primary: 222 15% 12%;
+    --primary-foreground: 0 0% 100%;
+    --secondary: 220 14% 96%;
+    --secondary-foreground: 222 15% 12%;
+    --muted: 220 14% 96%;
+    --muted-foreground: 220 8% 46%;
+    --accent: 220 14% 96%;
+    --accent-foreground: 222 15% 12%;
+    --destructive: 0 72% 51%;
+    --destructive-foreground: 0 0% 100%;
+    --border: 220 13% 91%;
+    --input: 220 13% 91%;
+    --ring: 222 15% 12%;
+    --radius: 0.75rem;
+  }
+
+  .dark {
+    --background: 222 18% 7%;
+    --foreground: 210 20% 98%;
+    --card: 222 18% 9%;
+    --card-foreground: 210 20% 98%;
+    --popover: 222 18% 9%;
+    --popover-foreground: 210 20% 98%;
+    --primary: 210 20% 98%;
+    --primary-foreground: 222 18% 7%;
+    --secondary: 222 14% 14%;
+    --secondary-foreground: 210 20% 98%;
+    --muted: 222 14% 14%;
+    --muted-foreground: 220 10% 65%;
+    --accent: 222 14% 14%;
+    --accent-foreground: 210 20% 98%;
+    --destructive: 0 65% 45%;
+    --destructive-foreground: 210 20% 98%;
+    --border: 222 14% 18%;
+    --input: 222 14% 18%;
+    --ring: 210 20% 98%;
   }
 }
 
-body {
-  color: var(--foreground);
-  background: var(--background);
-  font-family: Arial, Helvetica, sans-serif;
+@layer base {
+  * {
+    @apply border-border;
+  }
+  body {
+    @apply bg-background text-foreground font-sans antialiased;
+    font-feature-settings: "ss01", "cv11";
+  }
+  html,
+  body {
+    height: 100%;
+  }
 }
 
-@layer utilities {
-  .text-balance {
-    text-wrap: balance;
-  }
+.scrollbar-none::-webkit-scrollbar {
+  display: none;
+}
+.scrollbar-none {
+  scrollbar-width: none;
+}
+
+.markdown > * + * {
+  margin-top: 0.75rem;
+}
+.markdown h1,
+.markdown h2,
+.markdown h3 {
+  font-weight: 600;
+  letter-spacing: -0.01em;
+}
+.markdown h1 {
+  font-size: 1.25rem;
+}
+.markdown h2 {
+  font-size: 1.1rem;
+}
+.markdown h3 {
+  font-size: 1rem;
+}
+.markdown p {
+  line-height: 1.65;
+  color: hsl(var(--foreground));
+}
+.markdown ul {
+  padding-left: 1.25rem;
+  list-style: disc;
+}
+.markdown ol {
+  padding-left: 1.25rem;
+  list-style: decimal;
+}
+.markdown li + li {
+  margin-top: 0.25rem;
+}
+.markdown code {
+  background: hsl(var(--muted));
+  padding: 0.1rem 0.35rem;
+  border-radius: 0.3rem;
+  font-size: 0.85em;
+}
+.markdown pre {
+  background: hsl(var(--muted));
+  border-radius: 0.6rem;
+  padding: 0.8rem 1rem;
+  overflow: auto;
+  font-size: 0.85em;
+}
+.markdown pre code {
+  background: transparent;
+  padding: 0;
+}
+.markdown blockquote {
+  border-left: 3px solid hsl(var(--border));
+  padding-left: 0.8rem;
+  color: hsl(var(--muted-foreground));
+}
+.markdown table {
+  border-collapse: collapse;
+  width: 100%;
+}
+.markdown th,
+.markdown td {
+  border: 1px solid hsl(var(--border));
+  padding: 0.4rem 0.6rem;
+  text-align: left;
+  font-size: 0.9em;
+}
+.markdown th {
+  background: hsl(var(--muted));
+}
+.markdown a {
+  color: hsl(var(--primary));
+  text-decoration: underline;
+  text-underline-offset: 3px;
 }
